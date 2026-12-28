@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "schema": 1,
+  "name": "log",
+  "title": "Log",
+  "description": "One adjustable piece of wood for Blender: twigs, branches, firewood, poles and tree trunks, with bark, split faces and burnt ends.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/log",
+  "blender": {
+    "tested": "5.3"
+  },
+  "release_files": {
+    "Log - Hero.blend": {
+      "size": 80049444,
+      "sha256": "fc14c6e7b4e3fa7b1245f14bc4d37b8be1aa846e403639771f49889cee7e960d"
+    }
+  }
+}
