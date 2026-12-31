@@ -1,31 +1,246 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "log",
   "title": "Log",
   "description": "One adjustable piece of wood for Blender: twigs, branches, firewood, poles and tree trunks, with bark, split faces and burnt ends.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/log",
-  "tags": [
-    "bark",
-    "branch",
-    "charcoal",
-    "firewood",
-    "log",
-    "nature",
-    "tree",
-    "wood"
-  ],
+  "tags": ["bark", "branch", "charcoal", "firewood", "log", "nature", "tree", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Log - Hero.blend": {
-      "size": 80049444,
-      "sha256": "fc14c6e7b4e3fa7b1245f14bc4d37b8be1aa846e403639771f49889cee7e960d"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "firewood-log-450", "name": "Firewood log 450", "offer": {"kind": "node_group", "name": "Log"}, "settings": {"Seed": 1}},
+    {
+      "id": "firewood-half-450",
+      "name": "Firewood half 450",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 2, "Split": "Half"}
+    },
+    {
+      "id": "firewood-quarter-400",
+      "name": "Firewood quarter 400",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 3, "Length": 0.4, "Thickness": 0.15, "Split": "Quarter", "Thin end": "Chopped"}
+    },
+    {
+      "id": "kindling-300",
+      "name": "Kindling 300",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 4, "Length": 0.3, "Thickness": 0.045, "Split": "Quarter", "Knots": 0.0}
+    },
+    {
+      "id": "branch-700",
+      "name": "Branch 700",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 5, "Length": 0.7, "Thickness": 0.035, "Taper": 0.35, "Crookedness": 1.0, "Thick end": "Broken"}
+    },
+    {
+      "id": "twig-250",
+      "name": "Twig 250",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {
+        "Seed": 6,
+        "Length": 0.25,
+        "Thickness": 0.009,
+        "Taper": 0.5,
+        "Crookedness": 1.0,
+        "Knots": 0.8,
+        "Thick end": "Broken",
+        "Bark missing": 0.0
+      }
+    },
+    {
+      "id": "burnt-log-400",
+      "name": "Burnt log 400",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 7, "Length": 0.4, "Burnt": 0.55, "Burnt away": 0.5}
+    },
+    {
+      "id": "burnt-branch-350",
+      "name": "Burnt branch 350",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {
+        "Seed": 8,
+        "Length": 0.35,
+        "Thickness": 0.045,
+        "Taper": 0.2,
+        "Crookedness": 0.7,
+        "Burnt": 0.7,
+        "Burnt away": 0.6,
+        "Thick end": "Broken"
+      }
+    },
+    {
+      "id": "charcoal-lump-70",
+      "name": "Charcoal lump 70",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 9, "Length": 0.07, "Thickness": 0.045, "Burnt": 1.0, "Burnt away": 0.2, "Thick end": "Broken", "Knots": 0.0}
+    },
+    {
+      "id": "pole-2400",
+      "name": "Pole 2400",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 10, "Length": 2.4, "Thickness": 0.065, "Taper": 0.3, "Crookedness": 0.5, "Bend": 0.015, "Thin end": "Chopped"}
+    },
+    {
+      "id": "sawn-log-2000",
+      "name": "Sawn log 2000",
+      "offer": {"kind": "node_group", "name": "Log"},
+      "settings": {"Seed": 11, "Length": 2.0, "Thickness": 0.36, "Thick end": "Sawn", "Thin end": "Sawn", "Bark missing": 0.05}
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Log",
+        "kind": "node_group",
+        "file": "Log.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.45, "min": 0.03, "max": 30.0},
+          {
+            "name": "Thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.11,
+            "min": 0.004,
+            "max": 3.0,
+            "description": "Across the middle, including the bark"
+          },
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.08,
+            "min": 0.0,
+            "max": 0.9,
+            "description": "How much thinner the +X end is"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different log for each number"},
+          {
+            "name": "Bend",
+            "type": "number",
+            "default": 0.03,
+            "min": -1.0,
+            "max": 1.0,
+            "description": "A steady curve, as a share of the length"
+          },
+          {
+            "name": "Crookedness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Wanders from side to side, like a branch"
+          },
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Out of round, with swellings"
+          },
+          {
+            "name": "Knots",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Swollen stubs where branches were"
+          },
+          {
+            "name": "Split",
+            "type": "choice",
+            "default": "Whole",
+            "choices": ["Whole", "Half", "Quarter"],
+            "description": "Whole, or split along the grain"
+          },
+          {
+            "name": "Bark thickness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.05,
+            "min": 0.0,
+            "max": 0.2,
+            "description": "As a share of the thickness"
+          },
+          {
+            "name": "Bark depth",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How deep its furrows are"
+          },
+          {
+            "name": "Bark missing",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.1,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Patches where bare wood shows"
+          },
+          {
+            "name": "Bark picture",
+            "type": "number",
+            "unit": "m",
+            "default": 0.9,
+            "min": 0.05,
+            "max": 10.0,
+            "description": "The width of your bark texture, so it wraps round without a seam"
+          },
+          {
+            "name": "Thick end",
+            "type": "choice",
+            "default": "Chopped",
+            "choices": ["Sawn", "Chopped", "Broken"],
+            "description": "The end towards -X"
+          },
+          {
+            "name": "Thin end",
+            "type": "choice",
+            "default": "Broken",
+            "choices": ["Sawn", "Chopped", "Broken"],
+            "description": "The end towards +X"
+          },
+          {
+            "name": "Burnt",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much of the log is charred, starting from the thin end"
+          },
+          {
+            "name": "Burnt away",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much thinner the charred part gets"
+          }
+        ],
+        "slots": ["Bark", "Wood", "End grain", "Charred wood"],
+        "attributes": ["UVMap", "burnt", "cavity", "soot", "wear"]
+      },
+      {"name": "Log", "kind": "object", "file": "Log.blend"}
+    ]
   }
 }

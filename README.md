@@ -14,8 +14,7 @@ One adjustable piece of wood for Blender: twigs, branches, firewood, poles and t
 ## Quick start
 
 1. **For an adjustable one,** open `Log.blend`, or append the **Log** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For the Hero file,** see [Getting the Hero file](#getting-the-hero-file). It's too big to keep in git.
-3. **For a ready-made one,** append it from the Hero, Standard or Background file.
+3. **For a common size,** use the settings under [Common sizes](#common-sizes).
 4. Replace the four placeholder materials with your own. The pictures here show [Oak bark](https://github.com/StoryUniverseStudio/bark-oak), [Oak and Oak end grain](https://github.com/StoryUniverseStudio/wood-oak), and [Charred wood or Glowing embers](https://github.com/StoryUniverseStudio/wood-charred).
 
 The log lies along X, with its origin in the middle.
@@ -51,8 +50,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | A log pulled from a fire | Burnt 0.5, Burnt away 0.6 |
 | A lump of charcoal | Length 0.07, Thickness 0.045, Burnt 1, both ends Broken |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "firewood-log-450:Hero"
+```
 
 | Piece | Length | Shape |
 |---|---|---|
@@ -68,17 +72,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Pole 2400 | 2.4 m | Chopped at both ends |
 | Sawn log 2000 | 2 m | 36 cm thick, sawn at both ends |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Firewood log 450 |
-|---|---|---|
-| Hero | `Log - Hero.blend` | About 238,800 |
-| Standard | `Log - Standard.blend` | 644 |
-| Background | `Log - Background.blend` | 40 |
+| Level | Faces on Firewood log 450 |
+||---|---|
+| Hero | About 238,800 |
+| Standard | 644 |
+| Background | 40 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -89,20 +93,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - Sawn and chopped ends have the middle of the log at 0.225, 0.225 in the UV map, to suit a picture of a whole log end.
 - Four point attributes, from 0 to 1, are there for your materials to use: `cavity` in furrows and cracks, `wear` near the ends, `soot` where smoke has blackened it, and `burnt` where it's charred.
 
-## Getting the Hero file
+## Changing the design
 
-`Log - Hero.blend` is 80 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/log/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch log`. It downloads the file and checks it.
-- **Or by hand:** download `Log.-.Hero.blend` from the release, rename it to `Log - Hero.blend`, and put it in this folder.
-
-## Rebuilding it
-
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -134,5 +127,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.0:** first version
